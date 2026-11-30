@@ -1,0 +1,7 @@
+import {sqliteTable,text,integer,uniqueIndex} from 'drizzle-orm/sqlite-core';
+export const workspace=sqliteTable('workspace',{id:text('id').primaryKey(),name:text('name').notNull(),createdAt:text('created_at').notNull()});
+export const members=sqliteTable('members',{email:text('email').primaryKey(),name:text('name').notNull(),role:text('role').notNull(),createdAt:text('created_at').notNull()});
+export const machines=sqliteTable('machines',{id:integer('id').primaryKey(),name:text('name').notNull()});
+export const batches=sqliteTable('batches',{id:text('id').primaryKey(),material:text('material').notNull(),code:text('code').notNull(),supplier:text('supplier').notNull(),aliases:text('aliases').notNull()});
+export const incidents=sqliteTable('incidents',{id:text('id').primaryKey(),requestId:text('request_id').notNull(),actorId:text('actor_id').notNull(),batchId:text('batch_id').notNull().references(()=>batches.id),observedAt:text('observed_at').notNull(),data:text('data').notNull(),version:integer('version').notNull(),mutationId:text('mutation_id').notNull()},t=>[uniqueIndex('incidents_request_id_unique').on(t.requestId)]);
+export const audit=sqliteTable('audit',{id:text('id').primaryKey(),incidentId:text('incident_id'),actorId:text('actor_id').notNull(),actorEmail:text('actor_email').notNull(),role:text('role').notNull(),action:text('action').notNull(),details:text('details').notNull(),at:text('at').notNull()});
