@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {dashboardSummary,dailyActivity,periodRecords} from '../src/dashboard-data.ts';
+import {seed} from './fixtures.ts';
+test('dashboard totals distinguish measured evidence from approved findings and unknown stop duration',()=>{const records=[...seed,{...seed[1],id:'unknown-duration',minutes:null,results:[]}];assert.deepEqual(dashboardSummary(records),{total:4,pending:3,approved:1,results:2,withResults:2,knownStopMinutes:35,unknownStops:1});assert.equal(dashboardSummary([]).approved,0);});
+test('period boundaries follow the Indian calendar even while UTC is still the previous day',()=>{const now=new Date('2026-11-28T19:00:00Z');const before={...seed[0],id:'before',observedAt:'2026-11-22T18:29:59Z'};const included={...seed[0],id:'included',observedAt:'2026-11-22T18:30:00Z'};const later={...seed[0],id:'future',observedAt:'2026-11-29T18:30:00Z'};assert.deepEqual(periodRecords([before,included,later],'7',now).map(x=>x.id),['included']);assert.equal(periodRecords([before,included,later],'all',now).length,3);});
+test('activity chart has seven dated days with zeroes where no record exists',()=>{const days=dailyActivity(seed,new Date('2026-11-29T08:00:00Z'));assert.equal(days.length,7);assert.equal(days[0].key,'2026-11-23');assert.equal(days[6].key,'2026-11-29');assert.deepEqual(days.map(d=>d.total),[1,1,0,0,0,0,0]);assert.equal(days[1].approved,1);assert.equal(days[0].pending,1);});
