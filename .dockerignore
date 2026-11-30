@@ -1,0 +1,17 @@
+.git
+.openai
+.agents
+.codex
+.work
+node_modules
+dist
+server/assets.generated.mjs
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db*
+*.log
+*.zip
+*.tar.gz
+**/qa-reports

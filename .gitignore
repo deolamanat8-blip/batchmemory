@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.openai/*.local.*
+
+server/assets.generated.mjs
+.env*
+!.env.example
+.work/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+.DS_Store
+
+
+# Installation-specific managed hosting configuration
+.openai/
